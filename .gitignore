@@ -1,0 +1,23 @@
+# Large binary files - track separately or use Git LFS
+*.xlsx
+*.xls
+*.pptx
+*.ppt
+*.pdf
+*.zip
+
+# Keep raw data out of git (too large)
+data/raw/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temp files
+~$*
+*.tmp

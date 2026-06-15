@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NanoSiN — Nanoporous Silicon Nitride</title>
+<meta name="description" content="NanoSiN commercializes nanoporous silicon nitride — a defense-validated ceramic interlayer that solves the thermal and mechanical limits of advanced semiconductor packaging.">
+<style>
+  :root{
+    --ink:#1A1A1A;
+    --ink-soft:#2A2A28;
+    --offwhite:#F4F2EE;
+    --paper:#FBFAF8;
+    --triad-1:#FC6024; /* S — red-orange */
+    --triad-2:#FC900C; /* i — orange */
+    --triad-3:#FCB400; /* N — gold */
+    --gold-text:#B07F00; /* AA-safe gold for small text on light */
+    --gray:#8A8A8A;
+    --gray-dark:#A8A29A; /* muted text on ink */
+    --border:#E5E0D6;
+    --border-dark:#33312E;
+    --font:"Aptos","Aptos Display","Segoe UI Variable","Segoe UI",-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --maxw:1140px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{font-family:var(--font);background:var(--offwhite);color:var(--ink);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+  a{color:inherit}
+  ::selection{background:var(--triad-3);color:var(--ink)}
+
+  /* ---------- Wordmark ---------- */
+  .wm{font-weight:300;letter-spacing:-0.01em;text-decoration:none;display:inline-flex;align-items:baseline;white-space:nowrap}
+  .wm .s,.wm .i,.wm .nn{font-weight:500}
+  .wm .n{color:var(--ink)}
+  .wm.on-dark .n{color:var(--offwhite)}
+  .wm .s{color:var(--triad-1)}
+  .wm .i{color:var(--triad-2)}
+  .wm .nn{color:var(--triad-3)}
+
+  /* ---------- Nav ---------- */
+  header{position:sticky;top:0;z-index:50;background:rgba(244,242,238,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .nav .wm{font-size:1.35rem}
+  .nav ul{display:flex;gap:34px;list-style:none}
+  .nav ul a{text-decoration:none;font-size:.82rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);opacity:.78;transition:opacity .15s}
+  .nav ul a:hover,.nav ul a:focus-visible{opacity:1}
+  .nav .cta-mini{border:1.5px solid var(--ink);border-radius:3px;padding:7px 14px;opacity:1}
+  .nav .cta-mini:hover{background:var(--ink);color:var(--offwhite)}
+  @media(max-width:760px){.nav ul li:not(:last-child){display:none}}
+
+  /* ---------- Hero ---------- */
+  .hero{background:var(--ink);color:var(--offwhite);position:relative;overflow:hidden}
+  .hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:center;min-height:78vh;padding-top:72px;padding-bottom:72px}
+  .kicker{font-size:.74rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--gray-dark)}
+  .kicker .tick{display:inline-block;width:22px;height:3px;vertical-align:middle;margin-right:12px;background:linear-gradient(90deg,var(--triad-1),var(--triad-2),var(--triad-3))}
+  .hero h1{font-size:clamp(2.1rem,4.6vw,3.6rem);line-height:1.08;font-weight:800;letter-spacing:-0.025em;margin:22px 0 20px;max-width:15ch}
+  .hero h1 .accent{color:var(--triad-2)}
+  .hero p.lede{font-size:1.06rem;color:var(--gray-dark);max-width:46ch;margin-bottom:34px}
+  .btn{display:inline-block;background:var(--triad-1);color:var(--ink);font-weight:700;font-size:.92rem;letter-spacing:.04em;text-decoration:none;padding:14px 28px;border-radius:3px;transition:transform .15s,background .15s}
+  .btn:hover{background:var(--triad-2);transform:translateY(-1px)}
+  .btn:focus-visible{outline:3px solid var(--triad-3);outline-offset:3px}
+  .btn-ghost{display:inline-block;margin-left:18px;font-weight:600;font-size:.92rem;color:var(--offwhite);text-decoration:none;border-bottom:2px solid var(--border-dark);padding-bottom:3px}
+  .btn-ghost:hover{border-color:var(--triad-3)}
+  .pore-wrap{position:relative;aspect-ratio:1/1;max-height:480px}
+  .pore-wrap svg{width:100%;height:100%;display:block}
+  .pore-caption{position:absolute;bottom:-6px;right:0;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gray-dark)}
+  @media(max-width:880px){
+    .hero .wrap{grid-template-columns:1fr;min-height:0;padding-top:56px;padding-bottom:56px}
+    .pore-wrap{max-width:340px;margin:0 auto}
+  }
+
+  /* ---------- Provenance strip ---------- */
+  .strip{background:var(--paper);border-bottom:1px solid var(--border)}
+  .strip .wrap{display:flex;flex-wrap:wrap;gap:10px 40px;align-items:center;justify-content:space-between;padding-top:16px;padding-bottom:16px}
+  .strip span{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gray)}
+  .strip strong{color:var(--ink);font-weight:700}
+
+  /* ---------- Sections ---------- */
+  section{padding:96px 0}
+  .sec-kicker{font-size:.74rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--gray);margin-bottom:18px}
+  .sec-kicker .tick{display:inline-block;width:22px;height:3px;vertical-align:middle;margin-right:12px;background:var(--triad-1)}
+  h2{font-size:clamp(1.7rem,3vw,2.5rem);font-weight:800;letter-spacing:-0.02em;line-height:1.15;max-width:24ch;margin-bottom:22px}
+  .prose{max-width:62ch;color:#444;font-size:1.03rem}
+  .prose+.prose{margin-top:16px}
+
+  /* ---------- Problem cards ---------- */
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:54px}
+  .card{background:var(--paper);border:1px solid var(--border);border-radius:4px;padding:26px 22px 28px;position:relative}
+  .card::before{content:"";position:absolute;top:0;left:22px;right:22px;height:3px;border-radius:0 0 2px 2px}
+  .card:nth-child(1)::before{background:var(--triad-1)}
+  .card:nth-child(2)::before{background:var(--triad-2)}
+  .card:nth-child(3)::before{background:var(--triad-3)}
+  .card:nth-child(4)::before{background:linear-gradient(90deg,var(--triad-1),var(--triad-3))}
+  .card h3{font-size:1.02rem;font-weight:700;letter-spacing:-0.01em;margin:10px 0 8px}
+  .card p{font-size:.88rem;color:#555;line-height:1.55}
+  .card .tag{font-size:.66rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gray)}
+  @media(max-width:980px){.cards{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.cards{grid-template-columns:1fr}}
+
+  /* ---------- Material band (dark) ---------- */
+  .band{background:var(--ink);color:var(--offwhite)}
+  .band h2{color:var(--offwhite)}
+  .band .prose{color:var(--gray-dark)}
+  .band .sec-kicker{color:var(--gray-dark)}
+  .chains{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:54px}
+  .chain{border-top:1px solid var(--border-dark);padding-top:22px}
+  .chain .prop{font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+  .chain:nth-child(1) .prop{color:var(--triad-1)}
+  .chain:nth-child(2) .prop{color:var(--triad-2)}
+  .chain:nth-child(3) .prop{color:var(--triad-3)}
+  .chain .arrow{display:block;font-size:1.3rem;color:var(--gray-dark);margin:8px 0 6px}
+  .chain h3{font-size:1.05rem;font-weight:700;margin-bottom:8px;color:var(--offwhite)}
+  .chain p{font-size:.9rem;color:var(--gray-dark);line-height:1.55}
+  @media(max-width:880px){.chains{grid-template-columns:1fr}}
+
+  /* ---------- Stack diagram ---------- */
+  .stack-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:60px;align-items:center}
+  .stack-fig{background:var(--paper);border:1px solid var(--border);border-radius:4px;padding:34px 30px 24px}
+  .stack-fig svg{width:100%;height:auto;display:block}
+  .fig-caption{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gray);margin-top:16px;text-align:center}
+  @media(max-width:880px){.stack-grid{grid-template-columns:1fr}}
+
+  /* ---------- About strip ---------- */
+  .about{border-top:1px solid var(--border)}
+  .about .grid{display:grid;grid-template-columns:1fr 1fr;gap:60px}
+  .about .gov{border-left:3px solid var(--triad-3);padding-left:22px;font-size:.95rem;color:#555;align-self:end}
+  @media(max-width:880px){.about .grid{grid-template-columns:1fr}}
+
+  /* ---------- Footer CTA ---------- */
+  .foot-cta{background:var(--ink);color:var(--offwhite);text-align:center;padding:110px 0}
+  .foot-cta h2{margin:0 auto 18px;color:var(--offwhite)}
+  .foot-cta p{color:var(--gray-dark);max-width:48ch;margin:0 auto 36px}
+  footer{background:var(--ink);color:var(--gray-dark);border-top:1px solid var(--border-dark);padding:34px 0}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:14px 40px;align-items:center;justify-content:space-between}
+  footer .wm{font-size:1.05rem}
+  footer .spin{font-size:.78rem;font-style:italic}
+  footer .fine{font-size:.72rem;letter-spacing:.06em}
+
+  /* ---------- Investors modal ---------- */
+  .modal-overlay{position:fixed;inset:0;background:rgba(26,26,26,.62);z-index:100;display:none;align-items:flex-start;justify-content:center;padding:6vh 20px;overflow-y:auto}
+  .modal-overlay.open{display:flex}
+  .modal{background:var(--paper);border-radius:5px;max-width:640px;width:100%;border-top:3px solid var(--triad-3);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+  .modal-head{display:flex;align-items:center;justify-content:space-between;padding:24px 30px 0}
+  .modal-head .wm{font-size:1.15rem}
+  .modal-close{background:none;border:none;font-size:1.5rem;line-height:1;color:var(--gray);cursor:pointer;padding:6px}
+  .modal-close:hover{color:var(--ink)}
+  .modal-tabs{display:flex;gap:26px;padding:18px 30px 0;border-bottom:1px solid var(--border)}
+  .modal-tabs button{background:none;border:none;font-family:inherit;font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gray);padding:0 0 12px;cursor:pointer;border-bottom:2px solid transparent}
+  .modal-tabs button.active{color:var(--ink);border-bottom-color:var(--triad-1)}
+  .modal-body{padding:26px 30px 28px}
+  .modal-body h3{font-size:1.15rem;font-weight:800;letter-spacing:-0.01em;margin-bottom:10px}
+  .modal-body p{font-size:.92rem;color:#555;margin-bottom:14px}
+  .modal-body .fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0 14px}
+  .modal-body label{display:block;font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gray);margin-bottom:5px}
+  .modal-body input,.modal-body select,.modal-body textarea{width:100%;font-family:inherit;font-size:.92rem;color:var(--ink);background:#fff;border:1px solid var(--border);border-radius:3px;padding:10px 12px}
+  .modal-body input:focus,.modal-body select:focus,.modal-body textarea:focus{outline:2px solid var(--triad-2);outline-offset:1px;border-color:transparent}
+  .modal-body .full{grid-column:1/-1}
+  .consent{display:flex;gap:12px;align-items:flex-start;font-size:.8rem;color:#555;margin:6px 0 20px}
+  .consent input{width:auto;margin-top:3px}
+  .modal-body .btn{font-size:.85rem;padding:12px 24px}
+  .ack{display:none;border-left:3px solid var(--triad-3);padding:14px 18px;background:var(--offwhite);font-size:.92rem;color:var(--ink)}
+  .modal-disc{font-size:.66rem;color:var(--gray);line-height:1.5;border-top:1px solid var(--border);margin-top:22px;padding-top:14px}
+  .profile-facts{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:3px;overflow:hidden;margin:16px 0 18px}
+  .profile-facts div{background:var(--paper);padding:12px 14px}
+  .profile-facts .k{font-size:.62rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gray)}
+  .profile-facts .v{font-size:.88rem;font-weight:700;margin-top:2px}
+  @media(max-width:560px){.modal-body .fields{grid-template-columns:1fr}}
+
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="wm" href="#top" aria-label="NanoSiN home"><span class="n">Nano</span><span class="s">S</span><span class="i">i</span><span class="nn">N</span></a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="#material">Technology</a></li>
+        <li><a href="#applications">Applications</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#" data-open-investors>Investors</a></li>
+        <li><a class="cta-mini" href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="kicker"><span class="tick"></span>Advanced packaging materials</p>
+      <h1>The thermal limits of advanced packaging, <span class="accent">solved in the interlayer.</span></h1>
+      <p class="lede">NanoSiN commercializes nanoporous silicon nitride (NPSN) — a defense-validated ceramic interlayer engineered to manage heat, stress, and signal integrity inside the package.</p>
+      <a class="btn" href="#contact">Talk to us</a>
+      <a class="btn-ghost" href="#material">See the material</a>
+    </div>
+    <div class="pore-wrap" aria-hidden="true">
+      <svg id="poreField" viewBox="0 0 400 400" role="img" aria-label="Abstract representation of nanoscale porosity"></svg>
+      <span class="pore-caption">Engineered nanoscale porosity</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROVENANCE STRIP ============ -->
+<div class="strip">
+  <div class="wrap">
+    <span>A spin-off of <strong>American Technical Coatings</strong></span>
+    <span>Westlake, Ohio</span>
+    <span>Decades of ceramics manufacturing heritage</span>
+  </div>
+</div>
+
+<!-- ============ PROBLEM ============ -->
+<section id="applications">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="sec-kicker"><span class="tick"></span>The problem</p>
+      <h2>Co-packaged optics is hitting a materials wall.</h2>
+      <p class="prose">AI and HPC packages now place optical engines millimeters from compute silicon, and every watt, every micron of mismatch, and every decibel of loss is paid inside the package. Conventional substrate and interlayer materials force engineers to trade thermal performance against mechanical reliability against signal integrity.</p>
+      <p class="prose">NPSN was engineered so they don't have to. Its nanoscale porosity moves four package-level problems at once.</p>
+    </div>
+    <div class="cards">
+      <div class="card reveal"><span class="tag">01 · Thermal</span><h3>Thermal interference</h3><p>Heat density at the package level disrupts neighboring optical and compute components. NPSN provides a controlled thermal path where it is needed — and isolation where it is not.</p></div>
+      <div class="card reveal"><span class="tag">02 · Mechanical</span><h3>CTE mismatch</h3><p>Dissimilar materials expand at different rates across thermal cycles. The porous architecture accommodates strain that dense ceramics transmit.</p></div>
+      <div class="card reveal"><span class="tag">03 · Electrical</span><h3>Dielectric loss at 100+&nbsp;Gbps</h3><p>At co-packaged signaling rates, substrate loss budgets collapse. Porosity lowers the effective dielectric constant and loss of the interlayer.</p></div>
+      <div class="card reveal"><span class="tag">04 · Integration</span><h3>III-V laser bonding stress</h3><p>Bonding compound-semiconductor lasers to silicon concentrates stress at the interface. A compliant interlayer protects the most fragile component in the stack.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MATERIAL BAND ============ -->
+<section class="band" id="material">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="sec-kicker"><span class="tick"></span>The material</p>
+      <h2>One material. Property to outcome.</h2>
+      <p class="prose">NPSN is a nanoporous silicon nitride interlayer: a ceramic whose pore structure is engineered at the nanoscale, not an adapted bulk material. Each property maps directly to a package-level result.</p>
+    </div>
+    <div class="chains">
+      <div class="chain reveal"><span class="prop">Engineered porosity</span><span class="arrow">&#8595;</span><h3>Tuned thermal behavior</h3><p>Pore architecture sets the thermal path — conduction where the design needs it, isolation where it doesn't.</p></div>
+      <div class="chain reveal"><span class="prop">Compliant ceramic structure</span><span class="arrow">&#8595;</span><h3>Strain accommodation</h3><p>The porous network absorbs CTE-driven stress across thermal cycles, protecting bonds and interfaces.</p></div>
+      <div class="chain reveal"><span class="prop">Reduced effective density</span><span class="arrow">&#8595;</span><h3>Lower dielectric loss</h3><p>Lower effective permittivity preserves signal integrity at co-packaged data rates.</p></div>
+    </div>
+    <p class="prose reveal" style="margin-top:48px;font-size:.88rem">Full material data is available under NDA. <a href="#contact" style="color:var(--triad-3)">Request the technical package &#8594;</a></p>
+  </div>
+</section>
+
+<!-- ============ STACK DIAGRAM ============ -->
+<section>
+  <div class="wrap stack-grid">
+    <div class="reveal">
+      <p class="sec-kicker"><span class="tick"></span>Where it sits</p>
+      <h2>An interlayer, exactly where the package fails.</h2>
+      <p class="prose">NPSN sits between the components that generate heat and stress and the components that can't tolerate them — the interface layer in a co-packaged optics stack where thermal, mechanical, and electrical budgets collide.</p>
+    </div>
+    <figure class="stack-fig reveal">
+      <svg viewBox="0 0 560 300" role="img" aria-label="Simplified co-packaged optics stack cross-section showing the NPSN interlayer">
+        <!-- labels left -->
+        <g font-family="inherit" font-size="13" fill="#8A8A8A">
+          <text x="20" y="58">Optical engine / III-V laser</text>
+          <text x="20" y="118">Compute die</text>
+          <text x="20" y="178" fill="#1A1A1A" font-weight="700">NPSN interlayer</text>
+          <text x="20" y="238">Package substrate</text>
+        </g>
+        <!-- layers -->
+        <g>
+          <rect x="240" y="38" width="290" height="32" fill="none" stroke="#1A1A1A" stroke-width="1.5"/>
+          <rect x="220" y="98" width="310" height="32" fill="none" stroke="#1A1A1A" stroke-width="1.5"/>
+          <!-- NPSN layer -->
+          <rect x="200" y="158" width="330" height="32" fill="#1A1A1A"/>
+          <g>
+            <circle cx="225" cy="170" r="3.4" fill="#FC6024"/><circle cx="252" cy="180" r="2.6" fill="#FC900C"/>
+            <circle cx="280" cy="167" r="3.0" fill="#FCB400"/><circle cx="309" cy="178" r="2.4" fill="#FC6024"/>
+            <circle cx="338" cy="169" r="3.2" fill="#FC900C"/><circle cx="366" cy="180" r="2.6" fill="#FCB400"/>
+            <circle cx="394" cy="168" r="2.9" fill="#FC6024"/><circle cx="422" cy="179" r="2.5" fill="#FC900C"/>
+            <circle cx="450" cy="169" r="3.3" fill="#FCB400"/><circle cx="478" cy="178" r="2.5" fill="#FC6024"/>
+            <circle cx="505" cy="168" r="2.8" fill="#FC900C"/>
+          </g>
+          <rect x="180" y="218" width="350" height="40" fill="none" stroke="#1A1A1A" stroke-width="1.5"/>
+        </g>
+        <!-- connective hatching -->
+        <g stroke="#E5E0D6" stroke-width="1.5">
+          <line x1="280" y1="70" x2="280" y2="98"/><line x1="360" y1="70" x2="360" y2="98"/><line x1="440" y1="70" x2="440" y2="98"/>
+          <line x1="260" y1="130" x2="260" y2="158"/><line x1="340" y1="130" x2="340" y2="158"/><line x1="420" y1="130" x2="420" y2="158"/><line x1="490" y1="130" x2="490" y2="158"/>
+          <line x1="240" y1="190" x2="240" y2="218"/><line x1="320" y1="190" x2="320" y2="218"/><line x1="400" y1="190" x2="400" y2="218"/><line x1="470" y1="190" x2="470" y2="218"/>
+        </g>
+        <!-- heat arrows -->
+        <g stroke="#FC6024" stroke-width="2" fill="none">
+          <path d="M 545 60 q 6 14 0 28 q -6 14 0 28"/>
+          <path d="M 545 130 q 6 14 0 28"/>
+        </g>
+        <text x="540" y="285" font-size="11" fill="#8A8A8A" text-anchor="end">Simplified cross-section</text>
+      </svg>
+      <figcaption class="fig-caption">NPSN in a co-packaged optics stack</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="about" id="about">
+  <div class="wrap grid">
+    <div class="reveal">
+      <p class="sec-kicker"><span class="tick"></span>Provenance</p>
+      <h2>Built on manufacturing, not on slides.</h2>
+      <p class="prose">NanoSiN is a spin-off of American Technical Coatings, a Westlake, Ohio ceramics manufacturer. NPSN was developed and validated in demanding defense applications before being brought to semiconductor packaging — the company commercializes a material that already exists, made by people who already make it.</p>
+    </div>
+    <p class="gov reveal">Built on an institutional governance framework from day one — structured for technical partners, investors, and the long term.</p>
+  </div>
+</section>
+
+<!-- ============ FOOTER CTA ============ -->
+<section class="foot-cta" id="contact">
+  <div class="wrap reveal">
+    <p class="kicker" style="margin-bottom:18px"><span class="tick"></span>Contact</p>
+    <h2>Working on a package that's out of thermal budget?</h2>
+    <p>Tell us about the stack. Technical data, samples, and evaluation discussions begin with a conversation.</p>
+    <a class="btn" href="mailto:contact@nanosin.example">Talk to us</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="wm on-dark"><span class="n">Nano</span><span class="s">S</span><span class="i">i</span><span class="nn">N</span></span>
+    <span class="spin">A spin-off of American Technical Coatings</span>
+    <a href="#" data-open-investors style="font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-dark);text-decoration:none;border-bottom:1px solid var(--border-dark)">Investors</a>
+    <span class="fine">&copy; 2026 NanoSiN &middot; Westlake, Ohio</span>
+  </div>
+</footer>
+
+<!-- ============ INVESTORS MODAL (reverse-inquiry pop-out) ============ -->
+<div class="modal-overlay" id="invOverlay" role="dialog" aria-modal="true" aria-labelledby="invTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <span class="wm"><span class="n">Nano</span><span class="s">S</span><span class="i">i</span><span class="nn">N</span></span>
+      <button class="modal-close" data-close-investors aria-label="Close">&times;</button>
+    </div>
+    <div class="modal-tabs" role="tablist">
+      <button class="active" data-tab="inquiry" role="tab">Investor inquiry</button>
+      <button data-tab="profile" role="tab">Corporate profile</button>
+    </div>
+
+    <!-- Tab 1: reverse inquiry -->
+    <div class="modal-body" id="tab-inquiry">
+      <h3 id="invTitle">Information requests</h3>
+      <p>NanoSiN is a privately held company. Institutional and accredited investors may request information using the form below. Inquiries are reviewed individually.</p>
+      <form id="invForm" novalidate>
+        <div class="fields">
+          <div><label for="f-name">Full name</label><input id="f-name" type="text" required></div>
+          <div><label for="f-org">Organization</label><input id="f-org" type="text" required></div>
+          <div><label for="f-role">Role / title</label><input id="f-role" type="text"></div>
+          <div><label for="f-jur">Jurisdiction</label><input id="f-jur" type="text" required></div>
+          <div><label for="f-type">Investor type</label>
+            <select id="f-type" required>
+              <option value="">Select&hellip;</option>
+              <option>Institutional investor</option>
+              <option>Family office</option>
+              <option>Accredited individual</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div><label for="f-email">Email</label><input id="f-email" type="email" required></div>
+          <div class="full"><label for="f-how">How did you become aware of NanoSiN?</label><input id="f-how" type="text"></div>
+          <div class="full"><label for="f-msg">Message</label><textarea id="f-msg" rows="3"></textarea></div>
+        </div>
+        <label class="consent"><input type="checkbox" id="f-consent" required>
+          <span>I confirm that I am initiating this inquiry of my own accord, that I believe I qualify as an institutional or accredited investor (or local equivalent) in my jurisdiction, and I consent to the processing of the information submitted for the purpose of responding to this inquiry.</span>
+        </label>
+        <button class="btn" type="submit">Submit inquiry</button>
+      </form>
+      <div class="ack" id="invAck">Thank you. We review inquiries individually and respond selectively.</div>
+      <p class="modal-disc">Nothing on this page constitutes an offer to sell or a solicitation of an offer to buy any securities. Any provision of further information is at the sole discretion of the company and subject to eligibility screening, applicable law, and confidentiality undertakings.</p>
+    </div>
+
+    <!-- Tab 2: corporate profile (teaser content) -->
+    <div class="modal-body" id="tab-profile" style="display:none">
+      <h3>Corporate profile</h3>
+      <p>NanoSiN is an Ohio corporation commercializing nanoporous silicon nitride (NPSN) — a ceramic interlayer engineered at the nanoscale to manage heat, mechanical stress, and signal integrity inside advanced semiconductor packages. The company is a spin-off of American Technical Coatings of Westlake, Ohio, where the material was developed and validated in demanding defense applications.</p>
+      <div class="profile-facts">
+        <div><div class="k">Structure</div><div class="v">Ohio C-Corporation</div></div>
+        <div><div class="k">Origin</div><div class="v">Spin-off of ATC, Westlake, OH</div></div>
+        <div><div class="k">Material</div><div class="v">NPSN ceramic interlayer</div></div>
+        <div><div class="k">Focus market</div><div class="v">Advanced packaging / CPO</div></div>
+      </div>
+      <p>NPSN's engineered porosity addresses four converging problems in co-packaged optics and AI/HPC packaging — thermal interference, CTE mismatch, dielectric loss at 100+ Gbps, and III-V laser bonding stress — simultaneously rather than as trade-offs.</p>
+      <p><a href="#" style="color:var(--triad-1);font-weight:700;text-decoration:none">Download the corporate profile (PDF) &#8595;</a></p>
+      <p class="modal-disc">This profile is provided for general information purposes only. It is not an offer to sell or a solicitation of an offer to buy any securities, and it contains no offering terms and no financial projections. Additional information is available to institutional and accredited investors on request, subject to screening and confidentiality undertakings.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ---------- Nanopore field: signature hero graphic ---------- */
+(function(){
+  const svg = document.getElementById('poreField');
+  const NS = 'http://www.w3.org/2000/svg';
+  const triad = ['#FC6024','#FC900C','#FCB400'];
+  const W = 400, H = 400;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // soft containing ring
+  const ring = document.createElementNS(NS,'circle');
+  ring.setAttribute('cx',W/2); ring.setAttribute('cy',H/2); ring.setAttribute('r',186);
+  ring.setAttribute('fill','none'); ring.setAttribute('stroke','#33312E'); ring.setAttribute('stroke-width','1');
+  svg.appendChild(ring);
+  // deterministic pseudo-random for stable layout
+  let seed = 7;
+  function rnd(){ seed = (seed*16807)%2147483647; return (seed-1)/2147483646; }
+  const pores = [];
+  for(let i=0;i<170;i++){
+    const a = rnd()*Math.PI*2;
+    const r = Math.sqrt(rnd())*172;
+    const cx = W/2 + Math.cos(a)*r;
+    const cy = H/2 + Math.sin(a)*r;
+    const size = 1 + rnd()*3.4;
+    const colored = rnd() < 0.16;
+    const c = document.createElementNS(NS,'circle');
+    c.setAttribute('cx',cx); c.setAttribute('cy',cy); c.setAttribute('r',size);
+    c.setAttribute('fill', colored ? triad[Math.floor(rnd()*3)] : '#F4F2EE');
+    c.setAttribute('opacity', colored ? 0.95 : (0.18 + rnd()*0.4));
+    svg.appendChild(c);
+    pores.push({el:c, cx, cy, ph:rnd()*Math.PI*2, amp:1.5+rnd()*3, sp:0.2+rnd()*0.5});
+  }
+  if(!reduced){
+    let t = 0;
+    (function drift(){
+      t += 0.008;
+      for(const p of pores){
+        p.el.setAttribute('cx', p.cx + Math.sin(t*p.sp + p.ph)*p.amp);
+        p.el.setAttribute('cy', p.cy + Math.cos(t*p.sp*0.8 + p.ph)*p.amp);
+      }
+      requestAnimationFrame(drift);
+    })();
+  }
+})();
+
+/* ---------- Investors modal ---------- */
+(function(){
+  const overlay = document.getElementById('invOverlay');
+  let lastFocus = null;
+  function open(e){ e.preventDefault(); lastFocus = document.activeElement; overlay.classList.add('open'); document.body.style.overflow='hidden'; overlay.querySelector('.modal-close').focus(); }
+  function close(){ overlay.classList.remove('open'); document.body.style.overflow=''; if(lastFocus) lastFocus.focus(); }
+  document.querySelectorAll('[data-open-investors]').forEach(a=>a.addEventListener('click',open));
+  document.querySelectorAll('[data-close-investors]').forEach(b=>b.addEventListener('click',close));
+  overlay.addEventListener('click',e=>{ if(e.target===overlay) close(); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&overlay.classList.contains('open')) close(); });
+  // tabs
+  const tabs = overlay.querySelectorAll('.modal-tabs button');
+  tabs.forEach(t=>t.addEventListener('click',()=>{
+    tabs.forEach(x=>x.classList.remove('active')); t.classList.add('active');
+    document.getElementById('tab-inquiry').style.display = t.dataset.tab==='inquiry'?'block':'none';
+    document.getElementById('tab-profile').style.display = t.dataset.tab==='profile'?'block':'none';
+  }));
+  // form (prototype: no backend — show neutral acknowledgment)
+  const form = document.getElementById('invForm');
+  form.addEventListener('submit',e=>{
+    e.preventDefault();
+    if(!form.checkValidity()){ form.reportValidity(); return; }
+    form.style.display='none';
+    document.getElementById('invAck').style.display='block';
+  });
+})();
+
+/* ---------- Scroll reveal ---------- */
+(function(){
+  const els = document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){ els.forEach(e=>e.classList.add('in')); return; }
+  const io = new IntersectionObserver(entries=>{
+    entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+  },{threshold:0.12});
+  els.forEach(e=>io.observe(e));
+})();
+</script>
+</body>
+</html>
